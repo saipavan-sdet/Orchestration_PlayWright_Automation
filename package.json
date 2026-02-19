@@ -1,0 +1,26 @@
+{
+  "name": "playwright-orchestration",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "orch": "npx playwright test --grep \"@Orch\" || true & node send-report-email.js",
+    "platform": "npx playwright test --grep \"@platform\" || true & node send-report-email.js",
+    "all": "npx playwright test --grep \"@Orch|@platform\" || true & node send-report-email.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^25.0.9"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "dotenv": "^17.2.3",
+    "mysql2": "^3.16.1",
+    "node-fetch": "^3.3.2",
+    "nodemailer": "^7.0.13",
+    "ortoni-report": "^4.0.4"
+  }
+}

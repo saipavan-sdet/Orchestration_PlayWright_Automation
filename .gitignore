@@ -1,0 +1,26 @@
+# Critical - ignore browser session
+outlook-session/
+
+# Node
+node_modules/
+
+# Environment
+.env
+.env.local
+
+# Playwright / reports
+playwright-report/
+blob-report/
+test-results/
+ortoni-report/
+screenshots/
+playwright/.cache/
+playwright/.auth/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
