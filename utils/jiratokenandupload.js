@@ -45,47 +45,39 @@ class JiraHelper {
 
   // Upload test results to STE
   async uploadResultsToXray(steKey, testResults) {
-    if (!this.xrayToken) {
-      throw new Error('Xray token not generated yet');
-    }
-
-    if (!steKey) {
-      throw new Error('STE_KEY not provided');
-    }
-
-    const apiRequest = await request.newContext({
-      extraHTTPHeaders: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${this.xrayToken}`
-      }
-    });
-
-    const payload = {
-      testExecutionKey: steKey,
-      info: {
-        description: 'Results uploaded automatically from Playwright'
-      },
-      tests: Object.entries(testResults).map(([testKey, status]) => ({
-        testKey,
-        status
-      }))
-    };
-
-    try {
-      const response = await apiRequest.post(
-        'https://xray.cloud.getxray.app/api/v2/import/execution',
-        { data: payload }
-      );
-
-      if (!response.ok()) {
-        throw new Error(await response.text());
-      }
-
-      console.log(`📤 Uploaded result to Xray → ${steKey}`);
-    } finally {
-      await apiRequest.dispose();
-    }
+  if (!this.xrayToken) {
+    throw new Error('Xray token not generated yet');
   }
+
+  const apiRequest = await request.newContext({
+    extraHTTPHeaders: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${this.xrayToken}`
+    }
+  });
+
+  const payload = {
+    testExecutionKey: steKey,
+    tests: Object.entries(testResults).map(([testKey, status]) => ({
+      testKey,
+      status
+    }))
+  };
+
+  const response = await apiRequest.post(
+    'https://xray.cloud.getxray.app/api/v2/import/execution',
+    { data: payload }
+  );
+
+  const responseText = await response.text();
+  console.log('Xray response:', responseText);
+
+  if (!response.ok()) {
+    throw new Error(responseText);
+  }
+
+  await apiRequest.dispose();
+}
 }
 
 module.exports = { JiraHelper };
